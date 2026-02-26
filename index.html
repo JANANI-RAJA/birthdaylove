@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Mamaaaaaaaaaaaaaa!!♥️💋</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+
+<style>
+html,body{
+  margin:0;
+  padding:0;
+  overflow-x:hidden;
+  font-family:'Patrick Hand',cursive;
+  background:black;
+}
+
+.page{
+  display:none;
+  width:100%;
+  min-height:100vh;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background-size:cover;
+  background-position:center;
+  background-color:rgba(0,0,0,0.5);
+  background-blend-mode:darken;
+  background-repeat:no-repeat;
+  text-align:center;
+  padding:20px;
+  box-sizing:border-box;
+}
+.active{display:flex;}
+
+button{
+  padding:12px 28px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(45deg,#ff9a9e,#fad0c4);
+  color:black;
+  font-size:16px;
+  cursor:pointer;
+  margin-top:15px;
+}
+
+input{
+  padding:10px;
+  border-radius:20px;
+  border:none;
+  width:220px;
+  text-align:center;
+  margin-top:15px;
+}
+
+.card{
+  background:rgba(0,0,0,0.7);
+  padding:25px;
+  border-radius:20px;
+  color:white;
+  max-width:600px;
+}
+
+.voice-note{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:15px;
+  background:white;
+  padding:10px 18px;
+  border-radius:30px;
+  width:260px;
+  margin:10px auto;
+  cursor:pointer;
+}
+
+.voice-btn{
+  background:#25D366;
+  border:none;
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  width:95%;
+  max-width:500px;
+  margin-top:20px;
+}
+
+.photo-card{
+  padding:8px;
+  border-radius:15px;
+  text-align:center;
+}
+
+/* 👇 PASTE HERE */
+.gallery-20{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:12px;
+  width:95%;
+  margin-top:20px;
+}
+
+.photo-card img{
+  width:100%;
+aspect-ratio:3 / 4;
+  object-fit:cover;
+  border-radius:12px;
+  display:none;
+}
+
+@media(max-width:900px){
+  .gallery-20{
+    grid-template-columns:repeat(3,1fr);
+  }
+}
+
+@media(max-width:600px){
+  .gallery-20{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+.caption{
+  color:white;
+  margin-top:8px;
+  cursor:pointer;
+}
+
+@media(max-width:600px){
+  .gallery{
+    grid-template-columns:1fr;
+  }
+}
+
+.heart{
+  position:fixed;
+  font-size:20px;
+  color:red;
+  pointer-events:none;
+  z-index:9999;
+  animation:flyUp 1.2s ease-out forwards;
+}
+@keyframes flyUp{
+  0%{opacity:1; transform:translateY(0) scale(1);}
+  100%{opacity:0; transform:translateY(-150px) scale(1.5);}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1" style="background-image:url('bg1.jpg');">
+  <h2 style="color:white;">Enter our secret password ♥️</h2>
+  <input type="password" id="pass">
+  <button onclick="checkPass()">Unlock My Heart 🎀</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2" style="background-image:url('bg2.jpg');">
+  <h2 style="color:white;">Do yew love me? ♥️</h2>
+  <button onclick="nextPage(3)">Forever Yes♥️</button>
+  <button onclick="onlyYes(this)">No♥️</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3" style="background-image:url('bg3.jpg');">
+  <div class="card">
+    <h1>LOVE YEWWWW NaHuu!!♥️🎀</h1>
+    <button onclick="nextPage(4)">Unwrap My Love, One By One!!♾️</button>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4" style="background-image:url('bg4.jpg');">
+  <h2 style="color:white;">Your Birthday Gifts!!♥️</h2>
+  <button onclick="openGift(5)">Press Play & Feel My Love!!✨</button>
+  <button onclick="openGift(6)">My Heart In Words!!💭</button>
+  <button onclick="openGift(7)">Moments That Mean Everything To Us!!🦋</button>
+</div>
+
+<!-- PAGE 5 SONGS -->
+<div class="page" id="page5" style="background-image:url('bg5.jpg');">
+  <h2 style="color:white;">Music That Connects Our Hearts!!🦋</h2>
+
+  <div class="voice-note"><button class="voice-btn" onclick="toggleSong('song1',this)">▶</button><span>Play This..And Think About Me Once!!❤️</span></div>
+  <div class="voice-note"><button class="voice-btn" onclick="toggleSong('song2',this)">▶</button><span>Our Love Is Louder Than Our Fights!!🥰</span></div>
+  <div class="voice-note"><button class="voice-btn" onclick="toggleSong('song3',this)">▶</button><span>Songs Yew Love Are Close To My Heart!!🤗</span></div>
+  <div class="voice-note"><button class="voice-btn" onclick="toggleSong('song4',this)">▶</button><span>Stargazing Song!!🌛</span></div>
+  <div class="voice-note"><button class="voice-btn" onclick="toggleSong('song5',this)">▶</button><span>This Song Carries My Love To Yew!!♾️</span></div>
+
+  <button onclick="nextPage(4)">Back to Gifts 🎀</button>
+
+  <audio id="song1" src="song1.mp3"></audio>
+  <audio id="song2" src="song2.mp3"></audio>
+  <audio id="song3" src="song3.mp3"></audio>
+  <audio id="song4" src="song4.mp3"></audio>
+  <audio id="song5" src="song5.mp3"></audio>
+</div>
+
+<!-- PAGE 6 LETTER -->
+<div class="page" id="page6" style="background-image:url('bg6.jpg');">
+  <div class="card">
+<h1>Happy Birthday Babiee!!♥️</h1>
+<p>My love🎀🥰… <br>
+From the day yew came into my life, everything changed beautifully!!<br>
+Yew became my happiness, my comfort, my safe place!!🫂</p>
+
+<p>Sometimes we fight, sometimes we laugh like kids,<br>
+but one thing never changes — my love for yew!!😉💋</p>
+
+<p>Yew are not just my husband😚😍…<br>
+Yew are my best friend, my biggest support,<br>
+my peace after every storm!!🥰</p>
+
+<p>Every day with yew feels special!!<br>
+Every small memory with yew means the world to me!!♾️</p>
+
+<p>If I have you beside me,<br>
+I don’t need anything else in this world!!🌍✨</p>
+
+<p>I promise to stand with yew,<br>
+in your good days and bad days,<br>
+in smiles and in tear!!🤌🏻❤️</p>
+
+<p>Yew are my today,<br>
+my tomorrow,<br>
+and my forever!!♾️</p>
+
+<p>Happy Birthday my Husband!!😗😙😘<br>
+I love yew more than words can ever explain!!❤️♾️</p>
+
+<button onclick="nextPage(4)">Back to Gifts 🎀</button>
+</div>
+</div>
+
+<!-- PAGE 7 - ALL 20 PHOTOS IN ONE PAGE -->
+<div class="page" id="page7" style="background-image:url('bg7.jpg');">
+  <h2 style="color:white;">Memories Made Wid Love!!🤗</h2>
+
+  <div class="gallery-20">
+    
+    <!-- 20 Photos -->
+    <script>
+      for(let i=1;i<=20;i++){
+        document.write(`
+        <div class="photo-card">
+          <img src="photo${i}.jpg" id="img${i}">
+          <div class="caption" onclick="reveal('img${i}',${i})">
+            Touch This Memory Wid Love!! ${i}😚💋
+          </div>
+        </div>
+        `);
+      }
+    </script>
+
+  </div>
+
+  <button onclick="nextPage(11)">Continue If Yew Miss Me!!😉</button>
+</div>
+
+<!-- PAGE 11 -->
+<div class="page" id="page11" style="background-image:url('bg8.jpg');">
+  <div class="card">
+    <h2>Yew Know What To Do!!😉</h2>
+    <input type="text" id="kissInput" placeholder="Don't Make Me Wait..Kiss Me!!🙈">
+    <br>
+    <button onclick="sendKiss()">Send Your Kiss!!🎀</button>
+  </div>
+</div>
+
+<!-- PAGE 12 -->
+<div class="page" id="page12" style="background-image:url('bg9.jpg');">
+  <div class="card">
+    <h1>Come soon ♥️</h1>
+    <p>We are waiting for yew!!✨</p>
+    <p>Mummy and Ladoo Missing Yew So Much!!😣🫂</p>
+    <button onclick="restartExperience()">Once More, With All My Love!!🥰♾️</button>
+  </div>
+</div>
+
+<script>
+let bgMusic=document.getElementById("bgMusic");
+let currentSong=null;
+let gift1Opened=false;
+let currentImage=1;
+
+function checkPass(){
+  if(document.getElementById("pass").value==="Love yew di pondatii!!♥️🍓💋💋"){
+    bgMusic.play();
+    nextPage(2);
+  } else { alert("Wrong password 🤌🏻"); }
+}
+
+function nextPage(num){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById("page"+num).classList.add('active');
+  if(num===12){bgMusic.pause();}
+  createHeartEffect();
+}
+
+function onlyYes(btn){
+  btn.style.display="none";
+  alert("Only yes option available da mama 🤌🏻");
+}
+
+function openGift(pageNumber){
+  if(pageNumber===5){ gift1Opened=true; nextPage(5); return; }
+  if(!gift1Opened){ alert("My Love Is Waiting In Gift One Da Nahuu!!😚"); return; }
+  nextPage(pageNumber);
+}
+
+function toggleSong(id,btn){
+  let song=document.getElementById(id);
+  if(currentSong && currentSong!==song){
+    currentSong.pause(); currentSong.currentTime=0;
+  }
+  if(song.paused){
+    bgMusic.pause();
+    song.play();
+    currentSong=song;
+    btn.innerText="❚❚";
+  }else{
+    song.pause();
+    btn.innerText="▶";
+  }
+}
+
+function reveal(id,num){
+  if(num!==currentImage){
+    alert("Poruma porumaa da mahee!! Go one by one 💋");
+    return;
+  }
+  document.getElementById(id).style.display="block";
+  currentImage++;
+}
+
+function sendKiss(){
+  let kiss=document.getElementById("kissInput").value;
+  if(kiss.trim()!==""){
+    alert("Kiss Stored In My Heart!!💋");
+    nextPage(12);
+  } else { alert("Send a Hot Kissy!!🙈😙"); }
+}
+
+function restartExperience(){
+  if(currentSong){currentSong.pause();currentSong.currentTime=0;}
+  bgMusic.pause(); bgMusic.currentTime=0;
+  currentImage=1;
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById("page1").classList.add('active');
+}
+
+function createHeartEffect(){
+  const heart=document.createElement("span");
+  heart.className="heart";
+  heart.style.left=Math.random()*window.innerWidth+"px";
+  heart.innerText="♥️";
+  document.body.appendChild(heart);
+  setTimeout(()=>{heart.remove();},1200);
+}
+</script>
+
+</body>
+</html>
+   
